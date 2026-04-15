@@ -1,0 +1,193 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #0b1220, #050816);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content h1 {
+  font-size: 60px;
+}
+
+.hero-content p {
+  margin-top: 10px;
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+.hero-content button {
+  margin-top: 20px;
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  border: none;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-content button:hover {
+  transform: scale(1.1);
+}
+
+/* SECTION */
+.gallery-section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.gallery-section h2 {
+  font-size: 30px;
+  margin-bottom: 50px;
+}
+
+/* CAROUSEL */
+.carousel {
+  position: relative;
+  height: 500px;
+  perspective: 1600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CARD */
+.card {
+  position: absolute;
+  width: 320px;
+  height: 420px;
+
+  border-radius: 22px;
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+
+  transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* IMAGE */
+.imageBox {
+  height: 280px;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* INFO */
+.info {
+  padding: 15px;
+  text-align: center;
+}
+
+.info h3 {
+  font-size: 18px;
+}
+
+.price {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #ec4899;
+}
+
+/* ACTIVE */
+.card.active {
+  transform: translateX(0) scale(1.25) rotateY(0deg);
+  z-index: 10;
+}
+
+/* LEFT */
+.card.left {
+  transform: translateX(-280px) scale(0.9) rotateY(40deg);
+  opacity: 0.7;
+  filter: blur(1px);
+}
+
+/* RIGHT */
+.card.right {
+  transform: translateX(280px) scale(0.9) rotateY(-40deg);
+  opacity: 0.7;
+  filter: blur(1px);
+}
+
+/* HIDDEN */
+.card.hidden {
+  opacity: 0;
+  transform: scale(0.5);
+  pointer-events: none;
+}
+
+/* 🔥 MOBILE FIX (IMPORTANT) */
+@media (max-width: 768px) {
+
+  .carousel {
+    height: 420px;
+    perspective: 900px;
+  }
+
+  .card {
+    width: 260px;
+    height: 360px;
+  }
+
+  .card.active {
+    transform: translateX(0) scale(1.1) rotateY(0deg);
+  }
+
+  .card.left {
+    transform: translateX(-140px) scale(0.85) rotateY(25deg);
+    opacity: 0.6;
+  }
+
+  .card.right {
+    transform: translateX(140px) scale(0.85) rotateY(-25deg);
+    opacity: 0.6;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+}
+
+/* 🔥 SMALL MOBILE FIX */
+@media (max-width: 480px) {
+
+  .card {
+    width: 220px;
+    height: 320px;
+  }
+
+  .card.left {
+    transform: translateX(-90px) scale(0.8) rotateY(20deg);
+  }
+
+  .card.right {
+    transform: translateX(90px) scale(0.8) rotateY(-20deg);
+  }
+}

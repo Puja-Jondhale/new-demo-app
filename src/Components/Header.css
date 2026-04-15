@@ -1,0 +1,147 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* HEADER */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 15px 50px;
+  background: white;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+}
+
+/* LOGO */
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #e91e63;
+}
+
+/* NAV */
+.nav-list {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-list li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-list li a:hover {
+  color: #e91e63;
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+  padding: 8px 18px;
+  background: #e91e63;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #d81b60;
+  transform: scale(1.05);
+}
+
+/* HAMBURGER (hidden desktop) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1200;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #333;
+  transition: 0.3s;
+}
+
+/* ANIMATION (X icon) */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translateY(8px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-8px);
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0,0,0,0.4);
+  z-index: 900;
+}
+
+/* MOBILE VIEW */
+@media (max-width: 768px) {
+
+  .login-btn {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* SIDE MENU */
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -260px;
+    width: 260px;
+    height: 100vh;
+
+    background: white;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+
+    transition: 0.4s ease;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav.show {
+    right: 0;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 25px;
+    text-align: center;
+  }
+
+  .nav-list li a {
+    font-size: 18px;
+  }
+}
